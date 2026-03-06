@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: united-be-app
+  namespace: argocd
+spec:
+  project: united-project
+  source:
+    repoURL: https://github.com/Cloud-Lucky/united-backend-config.git
+    targetRevision: HEAD
+    path: backend 
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: united 
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
